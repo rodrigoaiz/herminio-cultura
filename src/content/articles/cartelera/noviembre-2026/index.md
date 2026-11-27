@@ -16,6 +16,10 @@ Esta cartelera reúne lo que trae el [Boletín Cultural de noviembre](/boletines
 - **[Techumbre](/cartelera/techumbre/)**. Performance y música electrónica para las primeras infancias y sus familias. *Sábados y domingos, del 7 de noviembre al 2 de diciembre · 12:30 h · Teatro Orientación, Centro Cultural del Bosque · Infancias $80, personas adultas $150.*
 - **[Pedido de gracia](/cartelera/pedido-de-gracia/)**. Obra de Mariano Cossa con Gabriela Murray y Jorge Zárate, papá de un recién egresado de la escuela. *Del 27 de noviembre al 20 de diciembre · jue y vie 20 h, sáb 19 h, dom 18 h · Teatro El Granero Xavier Rojas, Centro Cultural del Bosque · $150 más cargo por servicio.*
 
+## Música
+
+- **[Cuarteto Arcano con Diego Cajas](/cartelera/cuarteto-arcano/)**. Concierto para recaudar fondos para 6º año, con venta de bocadillos y bebidas. *Viernes 11 de diciembre · 18:00 a 19:00 h · Salón de eventos, Periférico Sur 5270 · Donativo de $100; boletos en el salón de 6º.*
+
 ## Danza
 
 - **[Báilame un cuento: Coppelia](/cartelera/bailame-un-cuento-coppelia/)**. El Ballet de la Ciudad de México cuenta un clásico del siglo XIX sobre un científico que da vida a una muñeca. *Sábados y domingos, del 14 al 29 de noviembre · 13:00 h · Teatro de la Danza Guillermina Bravo, Centro Cultural del Bosque · $250.*
