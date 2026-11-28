@@ -414,9 +414,10 @@ button svg {
   );
   z-index: -1;
 }
-.moon-lamp svg {
+.moon-lamp img {
   display: block;
   width: 100%;
+  height: auto;
   filter: url(#paper-matte);
 }
 .hanging-star {
@@ -435,8 +436,10 @@ button svg {
   left: 50%;
   background: #c4c0bd55;
 }
-.hanging-star svg {
+.hanging-star img {
+  display: block;
   width: 100%;
+  height: auto;
   filter: url(#paper-matte);
 }
 .firefly {
@@ -1836,12 +1839,12 @@ button svg {
   animation-duration: 19s;
   animation-direction: alternate-reverse;
 }
-.moon-lamp svg {
+.moon-lamp img {
   transform-origin: 50% -200%;
   will-change: transform;
   animation: hang-swing 7s ease-in-out infinite alternate;
 }
-.hanging-star svg {
+.hanging-star img {
   transform-origin: 50% -900%;
   will-change: transform;
   animation: hang-swing 5.5s ease-in-out infinite alternate;
@@ -1892,11 +1895,91 @@ button svg {
   will-change: transform, opacity;
   animation: shooting 13s linear 4s infinite;
 }
+/* Figuras de papel: cada una cuelga de su hilo y se mece a su ritmo; árbol y
+   fogata se mecen desde la base, el papel picado como guirnalda. */
+.cutout {
+  transform-box: fill-box;
+  transform-origin: 50% -60%;
+  /* Sombra corta y pegada (el recorte apenas se separa del fondo) más una lejana y suave. */
+  filter: drop-shadow(2px 3px 1.5px #0006) drop-shadow(5px 12px 8px #0002);
+  will-change: transform;
+  animation: hang-swing 6s ease-in-out infinite alternate;
+}
+.cutout:nth-of-type(2n) { animation-duration: 7.2s; animation-delay: -2.5s; }
+.cutout:nth-of-type(3n) { animation-duration: 5.4s; animation-delay: -4s; }
+.cutout.flip { scale: -1 1; }
+/* Desfile: una fila sobre el piso del escenario, en el hueco libre
+   entre el botón, la cartela y los controles del acto. Cada títere trae en
+   style su altura relativa, para que todos midan lo mismo. */
+.cutout-row {
+  position: absolute;
+  z-index: 3;
+  left: max(27%, calc(14vw + 210px));
+  bottom: 13%;
+  height: 19%;
+  display: flex;
+  align-items: flex-end;
+  pointer-events: none;
+}
+.cutout-stick { transform-origin: 50% 100%; animation-name: puppet-sway; }
+/* Títere de la fila: la caja mide al niño; la imagen, con el palito alargado,
+   mide cinco veces eso y se sale por abajo del escenario. */
+.puppet { position: relative; display: block; transform-origin: 50% 500%; animation-name: puppet-sway; }
+.puppet + .puppet { margin-left: -0.8vw; }
+.puppet img { display: block; width: auto; height: 500%; }
+@media (max-width: 1100px) {
+  .cutout-row { left: max(28%, calc(13vw + 200px)); height: 16%; }
+}
+@media (max-width: 1100px) and (min-aspect-ratio: 0/1) and (max-aspect-ratio: 1/1) {
+  .cutout-row { left: 8%; bottom: 9%; height: 11%; }
+}
+@media (max-width: 700px) {
+}
+/* Escritorio: el desfile se centra al 55 % del escenario y crece hasta el 25 % del
+   alto, sin que su mitad izquierda llegue al botón (14vw de margen + 210 px) ni
+   pase de ese ancho (el desfile mide unas 2.6 veces su alto). La cartela de la
+   ciudad se quita para dejarle el piso. */
+@media (min-width: 1101px) {
+  .parade { left: 55%; translate: -50% 0; height: min(25%, calc((41vw - 220px) * 2 / 2.6)); }
+  .scene-town .stage-caption { display: none; }
+}
+/* Celular chico: el decorado baja para no rozar el botón. */
+/* Celular: el texto sube y el decorado ocupa todo lo que queda bajo el botón.
+   Cada acto arranca bajo su botón (el jardín tiene tres renglones de título; ciudad
+   y bosque, dos) y su alto se calcula para que los pies de los títeres (y 505 del
+   dibujo de 650) queden sobre los controles del acto (74 px desde abajo). */
+@media (max-width: 700px) {
+  .scene-panel { padding-top: 96px; }
+  .scene-visual { top: 330px; bottom: auto; height: calc((100% - 414px) * 650 / 505); }
+  .scene-town .scene-visual,
+  .scene-night .scene-visual { top: 284px; height: calc((100% - 368px) * 650 / 505); }
+  /* El edificio y el boleto están cargados a la derecha del dibujo: se centran. */
+  .scene-town .scene-visual { translate: -13% 0; }
+  /* En el bosque manda el ancho: se recorta un poco por los lados para que los niños crezcan,
+     y se corre a la derecha para librar la pestaña de novedades. */
+  .scene-night .scene-visual { left: -22%; right: -22%; translate: 18% 0; }
+  .cutout-row { left: 50%; right: auto; translate: -50% 0; bottom: 12%; height: 15%; }
+}
+/* Escritorio bajo: la cartela baja para no tapar los pies de los títeres. */
+/* Hasta 1100 px de ancho u 820 de alto no caben a la vez la cartela, los títeres y los controles del acto. */
+@media (max-width: 1100px), (max-height: 820px) {
+  .stage-caption { display: none; }
+}
+/* Celular angosto: el perrito quedaría de unos 17 px. */
+@media (max-width: 380px) {
+  .cutout-perrito { display: none; }
+}
+/* Celular acostado: no caben títeres ni cartela junto al texto. */
+@media (max-height: 500px) and (orientation: landscape) {
+  .cutout, .cutout-row, .stage-caption { display: none; }
+}
+.cutout-ground { transform-origin: 50% 100%; animation-name: bush-sway; animation-duration: 8s; }
 @keyframes sway { from { transform: rotate(-4deg); } to { transform: rotate(4deg); } }
 @keyframes bush-sway { from { transform: skewX(-1.2deg); } to { transform: skewX(1.4deg); } }
 @keyframes garland-sway { from { transform: rotate(-0.4deg) skewX(-2deg); } to { transform: rotate(0.4deg) translateY(2px) skewX(2deg); } }
 @keyframes sun-turn { from { transform: rotate(-8deg) scale(0.98); } to { transform: rotate(10deg) scale(1.02); } }
 @keyframes cloud-drift { from { transform: translateX(0) var(--cloud); } to { transform: translateX(-34px) var(--cloud); } }
+@keyframes puppet-sway { from { transform: rotate(-0.7deg); } to { transform: rotate(0.7deg); } }
 @keyframes hang-swing { from { transform: rotate(-1.4deg); } to { transform: rotate(1.4deg); } }
 @keyframes glow { 0% { opacity: 0.25; } 60% { opacity: 1; } 100% { opacity: 0.55; } }
 @keyframes firefly-a { 0% { transform: translate(0, 0); } 33% { transform: translate(18px, -14px); } 66% { transform: translate(-8px, -26px); } 100% { transform: translate(12px, -6px); } }
@@ -1909,7 +1992,7 @@ button svg {
   100% { opacity: 0; transform: translateX(420px); }
 }
 @media (prefers-reduced-motion: reduce) {
-  :is(.tuft, .garland, .sun img, .cloud, .moon-lamp svg, .hanging-star svg, .hanging-star:after, .firefly, .forest-back svg, .forest-front svg, .shooting-star) {
+  :is(.tuft, .garland, .sun img, .cloud, .moon-lamp img, .hanging-star img, .hanging-star:after, .firefly, .forest-back svg, .forest-front svg, .shooting-star, .cutout) {
     animation: none;
   }
 }
