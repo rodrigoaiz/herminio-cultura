@@ -123,7 +123,7 @@ components:
 **Creative North Star: "Teatro de papel"**
 
 La revisión 6 conserva el teatro de papel en la entrada, pero ya no lo liga al scroll: el escenario mide una pantalla y muestra un acto a la vez. Cada (9s) los actos cambian solos con un apagón por zonas; flechas en la etiqueta del acto permiten moverse a mano. La revisión 5 conducía seis pasos con el scroll vertical (viajes horizontales, cambios verticales de decorado y figuras que entraban y salían); se retiró en noviembre de 2026 porque la página se sentía pesadísima, sobre todo al compartir pantalla. Debajo del teatro, el inicio ofrece vistas previas de Boletines, Cartelera y Lecturas, que tienen páginas propias.
-Las figuras SVG originales, la fibra de papel y el telón raster mantienen un mundo gráfico común. Cormorant Garamond da carácter cultural a los títulos y Manrope sostiene la lectura. Una cabecera delgada de vidrio translúcido, pedida expresamente por el usuario, permite acceder directamente a los contenidos. La noche es una escenografía azul completa con texto claro, no una transformación global del sitio.
+Las figuras de papel recortado (raster, con transparencia), la fibra de papel y el telón raster mantienen un mundo gráfico común. Cormorant Garamond da carácter cultural a los títulos y Manrope sostiene la lectura. Una cabecera delgada de vidrio translúcido, pedida expresamente por el usuario, permite acceder directamente a los contenidos. La noche es una escenografía azul completa con texto claro, no una transformación global del sitio.
 
 **Key Characteristics:**
 
@@ -133,7 +133,7 @@ Las figuras SVG originales, la fibra de papel y el telón raster mantienen un mu
 - Vistas previas con disponibilidad explícita y páginas editoriales independientes.
 - Logos escolares originales como firma comunitaria y de pie de página.
 - Cabecera translúcida de 48px y navegación directa por enlaces.
-- Papel texturado, figuras originales y pareja Cormorant Garamond / Manrope.
+- Papel texturado, figuras de papel recortado y pareja Cormorant Garamond / Manrope.
 
 ## Colors
 
@@ -220,7 +220,7 @@ La textura de lectura se atenúa mediante una capa crema (`#fbf5e8eb`) sobre la 
 
 ## Shapes
 
-El telón raster de borde a borde conserva su transparencia real y encuadra sólo la entrada. Las figuras son SVG originales simples y coloridas; la textura se aplica mediante filtro y mezcla multiply. La continuidad con el sitio editorial se logra reutilizando esas ilustraciones en un cartel y en el panel de libros, además de motivos SVG originales en cubiertas y actividades.
+El telón raster de borde a borde conserva su transparencia real y encuadra sólo la entrada. Los decorados (edificio, boleto, plantas, libros) son SVG originales; la textura se les aplica mediante filtro y mezcla multiply. Las figuras de los tres actos son recortes de papel raster, WebP con transparencia a unas 2.2 veces su tamaño en el escenario: los niños y la fogata son siluetas de un solo color sin rasgos (`public/assets/siluetas/`); el árbol, la luna y las estrellas, en `public/assets/figuras/`. Una sombra corta y pegada más otra suave los separa del fondo. En el jardín los niños están dentro del dibujo del acto, sentados en la colina. El desfile de la ciudad es una fila HTML aparte (`.cutout-row`) que camina sobre el piso del escenario, en el hueco libre entre el botón, la cartela y los controles del acto, con su posición ajustada por tamaño de pantalla; el edificio va un poco a la izquierda para que el boleto quepa dentro del telón. El cartel de /cartelera reutiliza el dibujo de la ciudad y por eso no muestra el desfile. En el bosque, los niños y la fogata están dentro del dibujo del acto, sentados en una colina de papel: hundidos un poco en ella y con la luz de la fogata sobre la loma, para que no parezcan flotar. Se colocan como `<image>` dentro del SVG de cada acto y cada una se mece por separado: los niños cuelgan de su hilo (`hang-swing`), el árbol y la fogata se mecen desde la base y el papel picado como guirnalda. Con movimiento reducido quedan quietas. Se sientan sobre la línea de la colina, por encima de la cartela, para que ni la cartela ni el título las tapen. Su procedencia está en `docs/assets/figuras-prompts.md`. La continuidad con el sitio editorial se logra reutilizando esas ilustraciones en un cartel y en el panel de libros, además de motivos SVG originales en cubiertas y actividades.
 
 La cabecera tiene esquinas suaves mayores; los enlaces y controles, radios pequeños regulares. Las hojas y los módulos editoriales conservan esquinas rectas. El cartel cultural gira ligeramente en reposo y se endereza en hover, mientras que el libro y el boletín se presentan como piezas editoriales, sin copiar la composición del teatro.
 

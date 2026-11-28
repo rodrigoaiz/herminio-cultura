@@ -414,9 +414,10 @@ button svg {
   );
   z-index: -1;
 }
-.moon-lamp svg {
+.moon-lamp img {
   display: block;
   width: 100%;
+  height: auto;
   filter: url(#paper-matte);
 }
 .hanging-star {
@@ -435,8 +436,10 @@ button svg {
   left: 50%;
   background: #c4c0bd55;
 }
-.hanging-star svg {
+.hanging-star img {
+  display: block;
   width: 100%;
+  height: auto;
   filter: url(#paper-matte);
 }
 .firefly {
@@ -1836,12 +1839,12 @@ button svg {
   animation-duration: 19s;
   animation-direction: alternate-reverse;
 }
-.moon-lamp svg {
+.moon-lamp img {
   transform-origin: 50% -200%;
   will-change: transform;
   animation: hang-swing 7s ease-in-out infinite alternate;
 }
-.hanging-star svg {
+.hanging-star img {
   transform-origin: 50% -900%;
   will-change: transform;
   animation: hang-swing 5.5s ease-in-out infinite alternate;
@@ -1892,6 +1895,45 @@ button svg {
   will-change: transform, opacity;
   animation: shooting 13s linear 4s infinite;
 }
+/* Figuras de papel: cada una cuelga de su hilo y se mece a su ritmo; árbol y
+   fogata se mecen desde la base, el papel picado como guirnalda. */
+.cutout {
+  transform-box: fill-box;
+  transform-origin: 50% -60%;
+  /* Sombra corta y pegada (el recorte apenas se separa del fondo) más una lejana y suave. */
+  filter: drop-shadow(2px 3px 1.5px #0006) drop-shadow(5px 12px 8px #0002);
+  will-change: transform;
+  animation: hang-swing 6s ease-in-out infinite alternate;
+}
+.cutout:nth-of-type(2n) { animation-duration: 7.2s; animation-delay: -2.5s; }
+.cutout:nth-of-type(3n) { animation-duration: 5.4s; animation-delay: -4s; }
+.cutout.flip { scale: -1 1; }
+/* Desfile: una fila sobre el piso del escenario, en el hueco libre
+   entre el botón, la cartela y los controles del acto. Cada imagen trae su
+   altura relativa (los sombreros y la flor sobresalen). */
+.cutout-row {
+  position: absolute;
+  z-index: 3;
+  left: 27%;
+  bottom: 13%;
+  height: 19%;
+  display: flex;
+  align-items: flex-end;
+  pointer-events: none;
+}
+.cutout-row img { width: auto; height: 90%; }
+.cutout-row img + img { margin-left: -0.8vw; }
+.cutout-row img:is([src*="flor"], [src*="catrina"]) { height: 100%; }
+@media (max-width: 1100px) {
+  .cutout-row { left: 14%; }
+}
+@media (max-width: 1100px) and (min-aspect-ratio: 0/1) and (max-aspect-ratio: 1/1) {
+  .cutout-row { left: 10%; bottom: 6%; height: 13%; }
+}
+@media (max-width: 700px) {
+  .cutout-row { left: auto; right: 9%; bottom: 15%; height: 12%; }
+}
+.cutout-ground { transform-origin: 50% 100%; animation-name: bush-sway; animation-duration: 8s; }
 @keyframes sway { from { transform: rotate(-4deg); } to { transform: rotate(4deg); } }
 @keyframes bush-sway { from { transform: skewX(-1.2deg); } to { transform: skewX(1.4deg); } }
 @keyframes garland-sway { from { transform: rotate(-0.4deg) skewX(-2deg); } to { transform: rotate(0.4deg) translateY(2px) skewX(2deg); } }
@@ -1909,7 +1951,7 @@ button svg {
   100% { opacity: 0; transform: translateX(420px); }
 }
 @media (prefers-reduced-motion: reduce) {
-  :is(.tuft, .garland, .sun img, .cloud, .moon-lamp svg, .hanging-star svg, .hanging-star:after, .firefly, .forest-back svg, .forest-front svg, .shooting-star) {
+  :is(.tuft, .garland, .sun img, .cloud, .moon-lamp img, .hanging-star img, .hanging-star:after, .firefly, .forest-back svg, .forest-front svg, .shooting-star, .cutout) {
     animation: none;
   }
 }
