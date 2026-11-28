@@ -46,7 +46,7 @@ Todos en `public/assets/figuras/`. Cada original se recortó a su contenido (`sh
 - Bosque: quitar el contorno ocre; ropa en colores claros para que se lea contra el cielo azul.
 - Fogata: leños en rojo óxido u ocre, no azules.
 
-## Segundo lote: siluetas (en uso)
+## Segundo lote: siluetas (retirado salvo la fogata)
 
 Recibido el 2026-11-27 en `siluetas-teatro-nuevas/`. Siluetas de un solo color, sin rasgos. Es el lote que se eligió. Están en `public/assets/siluetas/`, procesadas igual que el primer lote (recorte, WebP calidad 82, alfa 90, unas 2.2 veces su tamaño en escena). Árbol, luna y estrella son idénticos a los del primer lote y siguen en `public/assets/figuras/`.
 
@@ -67,3 +67,19 @@ Pendientes para el generador: el niño acostado del bosque y un tercer niño par
 Las figuras con cara del primer lote se retiraron del sitio. De ese lote sólo quedan el árbol, la luna y la estrella en `public/assets/figuras/`; la tabla del primer lote es histórica.
 
 El papel picado (de ambos lotes) se retiró de la ciudad el 2026-11-27: era de Día de Muertos y ya no corresponde.
+
+## Tercer lote: títeres de estambre (en uso)
+
+Recibido el 2026-11-28 en `ilustraciones-estambre/`: títeres de cartón dibujados con plumón, con pelo y ropa de estambre, montados en un palito de paleta. Prompts exactos: pendientes.
+
+Procesamiento: recorte al contenido; el palito se corta al 10 % del alto del niño bajo la línea de los pies (medida fila por fila donde el ancho opaco deja de ser el del palito), para que todos queden alineados; WebP calidad 82, alfa 90, a unas 2.2 veces su tamaño en escena. En el sitio, el trozo de palito queda tras una lomita (jardín), la colina (bosque) o una banqueta de cartón (ciudad).
+
+| Archivo en `public/assets/estambre/` | Original | Acto |
+|---|---|---|
+| `jardin-observa.webp` | `jardin-observa.png` | Jardín: niña acostada que escucha. |
+| `jardin-escucha.webp` | `jardin-escucha.png` | Jardín: niño arrodillado. |
+| `jardin-lectura.webp` | `nino-leyendo.png` | Jardín: quien lee en voz alta. Su trazo y su tono de piel son un poco distintos a los del resto. |
+| `ciudad-tambor.webp`, `ciudad-flor.webp`, `ciudad-jarana.webp`, `ciudad-catrina.webp` | `ciudad-*.png` | Ciudad: desfile. El sombrero es floreado más que de catrina. |
+| `bosque-farol.webp`, `bosque-lectura.webp` | `bosque-*.png` | Bosque: alrededor de la fogata; la lectora va volteada hacia el fuego. |
+
+Sin usar: `bosque-cielo.png` (niño acostado mirando el cielo). Su palito es horizontal y cruza la pierna, así que no se puede esconder tras la colina. Pedir: «same puppet, but the popsicle stick attached to the back and pointing straight down».
