@@ -1184,10 +1184,17 @@ button svg {
     right: 12%;
     width: 62px;
   }
+  /* Con las barras de Safari no queda hueco bajo el botón: la nube cuelga junto a
+     «juntos.», bajo el sol, y su hilo llega hasta arriba. */
   .cloud-a {
-    top: 58%;
-    right: 62%;
-    width: 120px;
+    top: 222px;
+    right: auto;
+    left: 200px;
+    width: 90px;
+  }
+  .cloud:before,
+  .cloud:after {
+    height: 100vh;
   }
   .cloud-b,
   .cloud-c {
