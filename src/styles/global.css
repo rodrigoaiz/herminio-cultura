@@ -176,9 +176,12 @@ button svg {
   opacity: 0;
   transition: opacity 0.4s ease-in;
 }
-/* Hidden scenes and an off-screen stage stop their ambient loops. */
-.intro-scene:not(.is-active) *,
-.theatre-away * {
+/* Hidden scenes, an off-screen stage, a stage nobody is watching and an act that
+   already had its moment (world.js) stop their ambient loops. */
+.intro-scene:not(.is-active) *, .intro-scene:not(.is-active) *::before, .intro-scene:not(.is-active) *::after,
+.theatre-away *, .theatre-away *::before, .theatre-away *::after,
+.theatre-rest *, .theatre-rest *::before, .theatre-rest *::after,
+.theatre-settled .intro-scene *, .theatre-settled .intro-scene *::before, .theatre-settled .intro-scene *::after {
   animation-play-state: paused !important;
 }
 .scene-world {
@@ -711,7 +714,8 @@ button svg {
   height: 100%;
   background: var(--rust);
   transform-origin: left;
-  animation: act-timer 9s linear forwards;
+  /* A pasitos (4 por segundo): una barra continua obligaría a redibujar 60 veces por segundo. */
+  animation: act-timer 9s steps(36) forwards;
 }
 @keyframes act-timer { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 .theatre-paused .act-timer span {
@@ -2205,7 +2209,8 @@ button svg {
   visibility: hidden;
 }
 .news-timer {
-  animation: news-drain 8s linear forwards;
+  /* A pasitos, como la barra del acto: continua, redibujaría 60 veces por segundo. */
+  animation: news-drain 8s steps(32) forwards;
 }
 .news-note:hover .news-timer,
 .news-note:focus-within .news-timer {
