@@ -1934,13 +1934,31 @@ button svg {
   .cutout-row { left: 8%; bottom: 9%; height: 11%; }
 }
 @media (max-width: 700px) {
-  .cutout-row { left: auto; right: 9%; bottom: 15%; height: 12%; }
 }
-/* En la ciudad la cartela se corre a la derecha para dejar pasar al desfile. */
-.scene-town .stage-caption { right: 7%; }
+/* Escritorio: el desfile se centra al 55 % del escenario y crece hasta el 25 % del
+   alto, sin que su mitad izquierda llegue al botón (14vw de margen + 210 px) ni
+   pase de ese ancho (el desfile mide unas 2.6 veces su alto). La cartela de la
+   ciudad se quita para dejarle el piso. */
+@media (min-width: 1101px) {
+  .parade { left: 55%; translate: -50% 0; height: min(25%, calc((41vw - 220px) * 2 / 2.6)); }
+  .scene-town .stage-caption { display: none; }
+}
 /* Celular chico: el decorado baja para no rozar el botón. */
-@media (max-width: 700px) and (max-height: 600px) {
-  .scene-visual { height: 32%; }
+/* Celular: el texto sube y el decorado ocupa todo lo que queda bajo el botón.
+   Cada acto arranca bajo su botón (el jardín tiene tres renglones de título; ciudad
+   y bosque, dos) y su alto se calcula para que los pies de los títeres (y 505 del
+   dibujo de 650) queden sobre los controles del acto (74 px desde abajo). */
+@media (max-width: 700px) {
+  .scene-panel { padding-top: 96px; }
+  .scene-visual { top: 330px; bottom: auto; height: calc((100% - 414px) * 650 / 505); }
+  .scene-town .scene-visual,
+  .scene-night .scene-visual { top: 284px; height: calc((100% - 368px) * 650 / 505); }
+  /* El edificio y el boleto están cargados a la derecha del dibujo: se centran. */
+  .scene-town .scene-visual { translate: -13% 0; }
+  /* En el bosque manda el ancho: se recorta un poco por los lados para que los niños crezcan,
+     y se corre a la derecha para librar la pestaña de novedades. */
+  .scene-night .scene-visual { left: -22%; right: -22%; translate: 18% 0; }
+  .cutout-row { left: 50%; right: auto; translate: -50% 0; bottom: 12%; height: 15%; }
 }
 /* Escritorio bajo: la cartela baja para no tapar los pies de los títeres. */
 /* Hasta 1100 px de ancho u 820 de alto no caben a la vez la cartela, los títeres y los controles del acto. */
