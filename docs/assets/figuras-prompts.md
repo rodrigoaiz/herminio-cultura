@@ -72,13 +72,14 @@ El papel picado (de ambos lotes) se retiró de la ciudad el 2026-11-27: era de D
 
 Recibido el 2026-11-28 en `ilustraciones-estambre/`: títeres de cartón dibujados con plumón, con pelo y ropa de estambre, montados en un palito de paleta. Prompts exactos: pendientes.
 
-Procesamiento: recorte al contenido; el palito se corta al 10 % del alto del niño bajo la línea de los pies (medida fila por fila donde el ancho opaco deja de ser el del palito), para que todos queden alineados; WebP calidad 82, alfa 90, a unas 2.2 veces su tamaño en escena. En el sitio, el trozo de palito queda tras una lomita (jardín), la colina (bosque) o una banqueta de cartón (ciudad).
+Procesamiento: recorte al contenido; el palito se corta al 10 % del alto del niño bajo la línea de los pies y después se corta en los pies y se le pone detrás el tramo limpio de su propio palito (sin pestañas ni punta redonda), estirado hasta cinco veces ese alto para que salga por abajo del escenario en los tres actos (medida fila por fila donde el ancho opaco deja de ser el del palito), para que todos queden alineados; WebP calidad 82, alfa 90, a unas 2.2 veces su tamaño en escena. 
 
 | Archivo en `public/assets/estambre/` | Original | Acto |
 |---|---|---|
 | `jardin-observa.webp` | `jardin-observa.png` | Jardín: niña acostada que escucha. |
 | `jardin-escucha.webp` | `jardin-escucha.png` | Jardín: niño arrodillado. |
 | `jardin-lectura.webp` | `nino-leyendo.png` | Jardín: quien lee en voz alta. Su trazo y su tono de piel son un poco distintos a los del resto. |
+| `perrito.webp` | Foto de un títere real de papel rosa en palito, recortada por el usuario (2026-11-28) | Jardín: escucha junto a la niña acostada. No es generado. |
 | `ciudad-tambor.webp`, `ciudad-flor.webp`, `ciudad-jarana.webp`, `ciudad-catrina.webp` | `ciudad-*.png` | Ciudad: desfile. El sombrero es floreado más que de catrina. |
 | `bosque-farol.webp`, `bosque-lectura.webp` | `bosque-*.png` | Bosque: alrededor de la fogata; la lectora va volteada hacia el fuego. |
 
