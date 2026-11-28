@@ -70,6 +70,8 @@ const { title, description, home = false, section = '', bodyClass = '', contentI
    html.lights-on .glass-header { animation: header-drop 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.8s both; }
    @media (prefers-reduced-motion: reduce) {
     html.lights body::after { animation: none; opacity: .5; }
+    /* Sin la animación de salida, la flor se quedaba a media luz sobre el escenario. */
+    html.lights-on body::after { opacity: 0; }
     html.lights-on body::before { animation: lights-on 0.2s linear both; }
     html.lights-on .glass-header { animation: none; }
    }
