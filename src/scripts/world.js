@@ -23,9 +23,9 @@ let swap = 0;
 
 // Cada acto se mueve un rato al entrar y luego se queda quieto: mientras algo
 // se anima, el navegador redibuja la pantalla entera 60 veces por segundo. En
-// equipos modestos (ahorro de datos, poca memoria o pocos núcleos) no se mueve.
+// equipos modestos (ahorro de datos o poca memoria) no se mueve; los núcleos no sirven: Safari en iPhone siempre reporta pocos.
 const BURST = 3500;
-const lite = navigator.connection?.saveData || navigator.deviceMemory <= 4 || navigator.hardwareConcurrency <= 4;
+const lite = navigator.connection?.saveData || navigator.deviceMemory <= 4;
 let settle = 0;
 function stir() {
  clearTimeout(settle);

@@ -1223,10 +1223,13 @@ button svg {
     top: calc(var(--star-y) + 38%);
     width: calc(var(--star-width) * 0.7);
   }
+  /* El hilo llega hasta arriba del escenario, como el de la luna. */
   .hanging-star:before {
-    height: 160px;
+    height: 100vh;
   }
-  .hanging-star:nth-of-type(2) {
+  /* La 2 se amontona; la 4 le tapa la cara al niño que lee. */
+  .hanging-star:nth-of-type(2),
+  .hanging-star:nth-of-type(4) {
     display: none;
   }
   .forest-back {
@@ -1959,6 +1962,8 @@ button svg {
   .scene-night .scene-visual { top: 284px; height: calc((100% - 368px) * 650 / 505); }
   /* El edificio y el boleto están cargados a la derecha del dibujo: se centran. */
   .scene-town .scene-visual { translate: -13% 0; }
+  /* El boleto sube arriba a la derecha, por encima de los banderines. */
+  .scene-town .ticket { translate: 55px -240px; }
   /* En el bosque manda el ancho: se recorta un poco por los lados para que los niños crezcan,
      y se corre a la derecha para librar la pestaña de novedades. */
   .scene-night .scene-visual { left: -22%; right: -22%; translate: 18% 0; }
